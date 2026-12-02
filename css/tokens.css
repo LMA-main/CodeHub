@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0d0d20;
+  --primary: #2321fd;
+  --muted: #f8f9fc;
+  --muted-foreground: #58647d;
+  --border: #d9dee9;
+  --ring: var(--primary);
+  --font: Manrope, system-ui, sans-serif;
+  --page-gutter: clamp(1.25rem, 5vw, 5rem);
+  --section-space: clamp(4.5rem, 8vw, 8rem);
+  --header-height: 88px;
+  --content-width: 80rem;
+}
+
+@media (max-width: 42rem) {
+  :root { --header-height: 68px; }
+}

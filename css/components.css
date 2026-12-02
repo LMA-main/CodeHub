@@ -1,0 +1,92 @@
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: .75rem;
+  left: 1rem;
+  padding: .5rem 1rem;
+  background: var(--background);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-layout {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wordmark {
+  display: block;
+  width: fit-content;
+}
+
+.desktop-nav, .footer-main nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem clamp(.75rem, 2.4vw, 2.125rem);
+}
+
+nav a, .footer-bottom a { font-size: 1rem; }
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a:hover, .footer-bottom a:hover, .mobile-nav summary:hover { color: var(--primary); }
+
+.mobile-nav { display: none; }
+
+@media (max-width: 42rem) {
+  .wordmark img { width: 60px; height: 60px; }
+  .desktop-nav { display: none; }
+  .mobile-nav { display: block; }
+  .mobile-nav summary {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: .5rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+  }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav summary > span {
+    grid-area: 1 / 1;
+    width: 25px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .mobile-nav summary > span:first-child { transform: translateY(-7px); }
+  .mobile-nav summary > span:last-child { transform: translateY(7px); }
+  .mobile-nav[open] summary > span:first-child { transform: rotate(45deg); }
+  .mobile-nav[open] summary > span:last-child { transform: rotate(-45deg); }
+  .mobile-nav[open] summary > span:nth-child(2) { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-nav summary > span { transition: transform 180ms ease, opacity 180ms ease; }
+  }
+  .mobile-nav nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 24px;
+    background: var(--background);
+    padding: .5rem var(--page-gutter) 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+}
