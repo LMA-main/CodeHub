@@ -118,9 +118,19 @@
   font-size: .875rem;
 }
 
+.footer-company-details { display: flex; flex-direction: column; align-items: flex-end; }
+
 .footer-address { max-width: 16rem; }
 
+.footer-write-us {
+  margin-top: .75rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+}
+
 .footer-email:hover { color: var(--primary); }
+
 .footer-bottom {
   border-top: 1px solid var(--border);
   margin-top: 1.75rem;
