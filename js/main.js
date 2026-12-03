@@ -17,28 +17,3 @@ for (const link of menu.querySelectorAll('nav a')) {
     section.focus({ preventScroll: true });
   });
 }
-
-const services = document.querySelector('.service-list');
-let drag = null;
-
-services.addEventListener('pointerdown', (event) => {
-  if (event.pointerType !== 'mouse' || event.button !== 0) return;
-
-  event.preventDefault();
-  drag = { id: event.pointerId, startX: event.clientX, startScroll: services.scrollLeft };
-  services.setPointerCapture(event.pointerId);
-  services.classList.add('is-dragging');
-});
-
-services.addEventListener('pointermove', (event) => {
-  if (drag?.id !== event.pointerId) return;
-
-  services.scrollLeft = drag.startScroll + drag.startX - event.clientX;
-});
-
-services.addEventListener('lostpointercapture', (event) => {
-  if (drag?.id !== event.pointerId) return;
-
-  drag = null;
-  services.classList.remove('is-dragging');
-});

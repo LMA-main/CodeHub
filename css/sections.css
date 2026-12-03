@@ -1,11 +1,5 @@
 .hero {
-  background:
-    radial-gradient(ellipse at center, #f8f9fc 12%, #f8f9fcd0 44%, transparent 76%),
-    linear-gradient(#2321fd12 1px, transparent 1px),
-    linear-gradient(90deg, #2321fd12 1px, transparent 1px),
-    var(--muted);
-  background-size: auto, 4rem 4rem, 4rem 4rem;
-  background-position: center;
+  background: var(--muted);
   border-bottom: 1px solid var(--border);
 }
 
@@ -66,25 +60,18 @@
 
 .services-intro p { margin-top: 1rem; }
 .service-list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(86%, 21rem);
-  gap: 1rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  --service-gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--service-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.service-list::-webkit-scrollbar { display: none; }
-
-@media (any-pointer: fine) {
-  .service-list { cursor: grab; }
-  .service-list.is-dragging { cursor: grabbing; user-select: none; }
-}
-
 .service-list li {
+  flex: 1 0 calc((100% - 3 * var(--service-gap)) / 4);
+  min-width: 0;
   border: 1px solid var(--border);
   border-top: 3px solid var(--primary);
   background: var(--background);
@@ -122,7 +109,18 @@
   gap: 1rem 2rem;
 }
 
-.legal-details { display: grid; font-size: .875rem; }
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-inline-start: auto;
+  text-align: end;
+  font-size: .875rem;
+}
+
+.footer-address { max-width: 16rem; }
+
+.footer-email:hover { color: var(--primary); }
 .footer-bottom {
   border-top: 1px solid var(--border);
   margin-top: 1.75rem;
@@ -133,7 +131,13 @@
 
 .footer-bottom small { font-size: inherit; }
 
+@media (max-width: 64rem) {
+  .footer-contacts { flex-basis: 100%; }
+  .service-list li { flex-basis: calc((100% - var(--service-gap)) / 2); }
+}
+
 @media (max-width: 48rem) {
+  .service-list li { flex-basis: 100%; }
   .about { grid-template-columns: 1fr; }
   .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-break { display: none; }
@@ -141,6 +145,6 @@
 
 @media (max-width: 30rem) {
   .principles { grid-template-columns: 1fr; }
-  .footer-main { display: grid; gap: .65rem; }
+  .footer-main { gap: .65rem 1rem; }
   .footer-bottom { gap: .5rem 1rem; }
 }
